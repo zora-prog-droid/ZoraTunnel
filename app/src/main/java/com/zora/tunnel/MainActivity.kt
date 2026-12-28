@@ -83,8 +83,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Settings - toggles (placeholders, saved)
-    findViewById<Switch>(R.id.swAlwaysOn).setOnCheckedChangeListener { _, b -> prefs.edit().putBoolean("always", b).apply() }
-    findViewById<Switch>(R.id.swHotspot).setOnCheckedChangeListener { _, b -> prefs.edit().putBoolean("hotspot", b).apply() }
+    findViewById<CheckBox>(R.id.swAlwaysOn).setOnCheckedChangeListener { _, b -> prefs.edit().putBoolean("always", b).apply() }
+    findViewById<CheckBox>(R.id.swHotspot).setOnCheckedChangeListener { _, b -> prefs.edit().putBoolean("hotspot", b).apply() }
 
     // START / STOP - YOUR rectangular button
     startBtn.setOnClickListener {
