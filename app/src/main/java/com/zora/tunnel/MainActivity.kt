@@ -1,6 +1,7 @@
 package com.zora.tunnel
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -8,16 +9,20 @@ import android.content.Intent
 import android.net.VpnService
 import android.os.Bundle
 import android.provider.Settings
-import android.widget.*
-import android.app.AlertDialog
-import android.app.Activity
+import android.view.View
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
 import java.net.InetAddress
 import kotlin.concurrent.thread
 
 class MainActivity : Activity() {
   private lateinit var prefs: android.content.SharedPreferences
   private var isConnected = false
-  private var logText = StringBuilder()
+  private val logText = StringBuilder()
   private lateinit var logView: TextView
   private lateinit var statusText: TextView
   private lateinit var pingText: TextView
@@ -25,7 +30,6 @@ class MainActivity : Activity() {
   private lateinit var downText: TextView
   private lateinit var upText: TextView
   private lateinit var serverText: TextView
-
   private val VPN_REQ = 1001
 
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,12 +42,12 @@ class MainActivity : Activity() {
     val logs = findViewById<LinearLayout>(R.id.pageLogs)
     val settings = findViewById<LinearLayout>(R.id.pageSettings)
 
-    fun show(page: LinearLayout) {
-      home.visibility = android.view.View.GONE
-      usage.visibility = android.view.View.GONE
-      logs.visibility = android.view.View.GONE
-      settings.visibility = android.view.View.GONE
-      page.visibility = android.view.View.VISIBLE
+    fun show(page: View) {
+      home.visibility = View.GONE
+      usage.visibility = View.GONE
+      logs.visibility = View.GONE
+      settings.visibility = View.GONE
+      page.visibility = View.VISIBLE
     }
 
     findViewById<Button>(R.id.navHome).setOnClickListener { show(home) }
@@ -62,11 +66,9 @@ class MainActivity : Activity() {
     serverText.text = prefs.getString("serverName", "No server - Import config in Settings")
     addLog("ZORA TUNNEL started")
 
-    // Settings - Device ID
     findViewById<LinearLayout>(R.id.rowDeviceId).setOnClickListener { showDeviceId() }
     findViewById<TextView>(R.id.deviceIdShort).text = "ID: " + getMyDeviceId().take(12) + "..."
 
-    // Settings - Owner import VLESS (only on your phone, never shown to friend)
     val cfgInput = findViewById<EditText>(R.id.cfgInput)
     val cfgSave = findViewById<Button>(R.id.cfgSave)
     val cfgStatus = findViewById<TextView>(R.id.cfgStatus)
@@ -82,11 +84,9 @@ class MainActivity : Activity() {
       Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show()
     }
 
-    // Settings - toggles (placeholders, saved)
     findViewById<CheckBox>(R.id.swAlwaysOn).setOnCheckedChangeListener { _, b -> prefs.edit().putBoolean("always", b).apply() }
     findViewById<CheckBox>(R.id.swHotspot).setOnCheckedChangeListener { _, b -> prefs.edit().putBoolean("hotspot", b).apply() }
 
-    // START / STOP - YOUR rectangular button
     startBtn.setOnClickListener {
       if (!isConnected) {
         if (!prefs.contains("vless")) {
@@ -102,7 +102,6 @@ class MainActivity : Activity() {
       }
     }
 
-    // Ping test
     findViewById<Button>(R.id.pingBtn).setOnClickListener { testPing() }
     testPing()
   }
@@ -112,9 +111,8 @@ class MainActivity : Activity() {
   }
 
   private fun getInstallCode(): String {
-    val id = getMyDeviceId()
-    val h = id.hashCode().toString().replace("-", "")
-    return h.padEnd(12, '0').take(4) + " " + h.padEnd(12, '0').substring(4, 8) + " " + h.padEnd(12, '0').substring(8, 12)
+    val h = getMyDeviceId().hashCode().toString().replace("-", "").padEnd(12, '0')
+    return h.substring(0, 4) + " " + h.substring(4, 8) + " " + h.substring(8, 12)
   }
 
   private fun showDeviceId() {
@@ -152,8 +150,7 @@ class MainActivity : Activity() {
   }
 
   private fun startVpn() {
-    val intent = Intent(this, TunnelService::class.java)
-    startService(intent)
+    startService(Intent(this, TunnelService::class.java))
     isConnected = true
     startBtn.text = "STOP"
     statusText.text = "Connected"

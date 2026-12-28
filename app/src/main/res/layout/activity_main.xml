@@ -2,44 +2,34 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
  android:layout_width="match_parent" android:layout_height="match_parent"
  android:orientation="vertical" android:background="#0B1D51">
-
  <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
   android:text="ZORA TUNNEL" android:textColor="#FFD700" android:textSize="22sp"
   android:textStyle="bold" android:gravity="center" android:padding="16dp"/>
-
- <!-- HOME -->
  <LinearLayout android:id="@+id/pageHome" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:padding="16dp">
   <TextView android:id="@+id/serverText" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="16sp" android:text="No server"/>
-  <TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Not connected" android:textColor="#0B1D51" android:textSize="18sp" android:textStyle="bold" android:paddingTop="12dp"/>
+  <TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Not connected" android:textColor="#FFD700" android:textSize="18sp" android:textStyle="bold" android:paddingTop="12dp"/>
   <TextView android:id="@+id/pingText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ping: --" android:textColor="#FFFFFF" android:paddingTop="8dp"/>
   <Button android:id="@+id/pingBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Test Ping" android:textColor="#FFFFFF" android:background="#1A2F6B"/>
   <TextView android:id="@+id/downText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Download: 0 B/s" android:textColor="#FFFFFF" android:paddingTop="16dp"/>
   <TextView android:id="@+id/upText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Upload: 0 B/s" android:textColor="#FFFFFF"/>
-  <!-- YOUR rectangular START button -->
   <Button android:id="@+id/startBtn" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="24dp" android:text="START" android:textSize="20sp" android:textStyle="bold" android:textColor="#0B1D51" android:background="#FFD700"/>
   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tap START to connect. Tap STOP to disconnect." android:textColor="#AAAAAA" android:gravity="center" android:paddingTop="8dp"/>
  </LinearLayout>
-
- <!-- USAGE -->
  <LinearLayout android:id="@+id/pageUsage" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:padding="16dp" android:visibility="gone">
-  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Usage" android:textColor="#0B1D51" android:textSize="20sp" android:textStyle="bold"/>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Usage" android:textColor="#FFD700" android:textSize="20sp" android:textStyle="bold"/>
   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Today: 0 MB\nThis week: 0 MB\nTotal: 0 MB" android:textColor="#FFFFFF" android:paddingTop="16dp"/>
  </LinearLayout>
-
- <!-- LOGS -->
  <LinearLayout android:id="@+id/pageLogs" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:padding="16dp" android:visibility="gone">
-  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Logs" android:textColor="#0B1D51" android:textSize="20sp" android:textStyle="bold"/>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Logs" android:textColor="#FFD700" android:textSize="20sp" android:textStyle="bold"/>
   <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"><TextView android:id="@+id/logView" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF"/></ScrollView>
  </LinearLayout>
-
- <!-- SETTINGS -->
  <ScrollView android:id="@+id/pageSettings" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone">
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Settings" android:textColor="#0B1D51" android:textSize="20sp" android:textStyle="bold"/>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Settings" android:textColor="#FFD700" android:textSize="20sp" android:textStyle="bold"/>
    <LinearLayout android:id="@+id/rowDeviceId" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="#1A2F6B" android:layout_marginTop="16dp">
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Device ID" android:textColor="#FFFFFF" android:textSize="16sp"/>
     <TextView android:id="@+id/deviceIdShort" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ID: ..." android:textColor="#AAAAAA"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tap to view Install code" android:textColor="#0B1D51"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tap to view Install code" android:textColor="#FFD700"/>
    </LinearLayout>
    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Owner Config - Import VLESS (hidden, stays on this phone)" android:textColor="#FFFFFF" android:paddingTop="24dp"/>
    <EditText android:id="@+id/cfgInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Paste vless://..." android:textColor="#FFFFFF" android:textColorHint="#888888"/>
@@ -52,10 +42,8 @@
    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="About - ZORA TUNNEL v0.1" android:textColor="#FFFFFF" android:paddingTop="16dp"/>
   </LinearLayout>
  </ScrollView>
-
- <!-- BOTTOM NAV -->
  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="#08153A">
-  <Button android:id="@+id/navHome" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Home" android:textColor="#0B1D51" android:background="#00000000"/>
+  <Button android:id="@+id/navHome" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Home" android:textColor="#FFD700" android:background="#00000000"/>
   <Button android:id="@+id/navUsage" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Usage" android:textColor="#FFFFFF" android:background="#00000000"/>
   <Button android:id="@+id/navLogs" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Logs" android:textColor="#FFFFFF" android:background="#00000000"/>
   <Button android:id="@+id/navSettings" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Settings" android:textColor="#FFFFFF" android:background="#00000000"/>
