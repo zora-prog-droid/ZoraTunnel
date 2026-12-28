@@ -42,7 +42,7 @@
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tap to view Install code" android:textColor="#FFD700"/>
    </LinearLayout>
    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Owner Config - Import VLESS (hidden, stays on this phone)" android:textColor="#FFFFFF" android:paddingTop="24dp"/>
-   <EditText android:id="@+id/cfgInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Paste vless://..." android:textColor="#FFFFFF" android:hintTextColor="#888888"/>
+   <EditText android:id="@+id/cfgInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Paste vless://..." android:textColor="#FFFFFF" android:textColorHint="#888888"/>
    <Button android:id="@+id/cfgSave" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save Config" android:textColor="#0B1D51" android:background="#FFD700"/>
    <TextView android:id="@+id/cfgStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="No config saved" android:textColor="#AAAAAA"/>
    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="App bypass" android:textColor="#FFFFFF" android:paddingTop="24dp"/>
