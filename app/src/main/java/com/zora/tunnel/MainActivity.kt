@@ -9,12 +9,12 @@ import android.net.VpnService
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.*
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import android.app.AlertDialog
+import android.app.Activity
 import java.net.InetAddress
 import kotlin.concurrent.thread
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : Activity() {
   private lateinit var prefs: android.content.SharedPreferences
   private var isConnected = false
   private var logText = StringBuilder()
