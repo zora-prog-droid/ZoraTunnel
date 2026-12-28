@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
 
     // Settings - Device ID
     findViewById<LinearLayout>(R.id.rowDeviceId).setOnClickListener { showDeviceId() }
-    findViewById<TextView>(R.id.deviceIdShort).text = "ID: " + getDeviceId().take(12) + "..."
+    findViewById<TextView>(R.id.deviceIdShort).text = "ID: " + getMyDeviceId().take(12) + "..."
 
     // Settings - Owner import VLESS (only on your phone, never shown to friend)
     val cfgInput = findViewById<EditText>(R.id.cfgInput)
@@ -107,18 +107,18 @@ class MainActivity : AppCompatActivity() {
     testPing()
   }
 
-  private fun getDeviceId(): String {
+  private fun getMyDeviceId(): String {
     return Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown"
   }
 
   private fun getInstallCode(): String {
-    val id = getDeviceId()
+    val id = getMyDeviceId()
     val h = id.hashCode().toString().replace("-", "")
     return h.padEnd(12, '0').take(4) + " " + h.padEnd(12, '0').substring(4, 8) + " " + h.padEnd(12, '0').substring(8, 12)
   }
 
   private fun showDeviceId() {
-    val id = getDeviceId()
+    val id = getMyDeviceId()
     val code = getInstallCode()
     val view = layoutInflater.inflate(R.layout.dialog_device, null)
     view.findViewById<TextView>(R.id.dId).text = id
