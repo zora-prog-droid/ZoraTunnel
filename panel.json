@@ -2,7 +2,7 @@
   "announcement": "Welcome to ZORA TUNNEL - Enjoy!",
   "announcement_date": "Today",
   "servers": [
-    { "name": "Cellc-ZA", "type": "Standard Tunnel", "note": "Limited server speed", "enabled": true, "locked": false, "vless_enc": "dmxlc3M6Ly9QQVNURV9ZT1VSX1dPUktJTkdfVkxFU1NfSEVSRQ==" }
+    { "name": "Cellc-ZA", "type": "Standard Tunnel", "note": "Limited server speed", "enabled": true, "locked": false, "vless_enc": "dmxlc3M6Ly9zdXBlcm1hbkBwc2xpdmUuanA6NDQzP3R5cGU9d3MmZW5jcnlwdGlvbj1ub25lJnBhdGg9JTJGaHlkcmFYRCZob3N0PWh5ZHJhLnZrd3lrLmNvLnphJnNlY3VyaXR5PXRscyZmcD1jaHJvbWUmYWxwbj1odHRwJTJGMS4xJnNuaT1oeWRyYS52a3d5ay5jby56YSNDZWxsQw==" }
   ],
   "trial_codes": { "ZORA-TRIAL-1234": 7 },
   "allowed_devices": []
