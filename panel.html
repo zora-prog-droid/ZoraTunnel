@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZORA PANEL - Back Office</title><style>body{background:#0B1D51;color:#fff;font-family:sans-serif;padding:16px;max-width:700px;margin:auto}h1{color:#FFD700}input,textarea,select{width:100%;padding:10px;margin:6px 0;background:#1A2F6B;color:#fff;border:1px solid #333;border-radius:8px}button{background:#FFD700;color:#0B1D51;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;width:100%;margin:6px 0}button.ghost{background:#1A2F6B;color:#fff}.card{background:#1A2F6B;padding:14px;border-radius:12px;margin:10px 0}.small{color:#aaa;font-size:13px}label{font-weight:bold}</style></head>
+<body>
+<h1>ZORA PANEL 🍽️ Back Office</h1><p class="small">Front = App (customers see). Back = This page (only you see). Like restaurant: customers see dining room, you see kitchen.</p>
+<div id="lock"><label>Owner PIN</label><input id="pin" type="password" placeholder="PIN is 1234 - change it in panel.html"><button onclick="unlock()">Open Kitchen</button></div>
+<div id="main" style="display:none">
+<label>Announcement - message all users see in Usage</label><textarea id="ann" rows="2">Welcome to ZORA TUNNEL - Enjoy!</textarea>
+<label>Announcement date</label><input id="anndate" value="Today">
+<h2>Servers - Add / Delete VLESS</h2><div id="list"></div>
+<div class="card"><label>New Server Name - e.g. Cellc-ZA, MTN-ZA 1</label><input id="sname" placeholder="Cellc-ZA"><label>Type - e.g. Standard Tunnel, SSH</label><input id="stype" placeholder="Standard Tunnel"><label>Note</label><input id="snote" placeholder="Limited server speed"><label>VLESS - paste full vless://... here, it will be hidden from users</label><textarea id="svless" rows="3" placeholder="vless://superman@..."></textarea><label><input type="checkbox" id="slocked" style="width:auto"> Locked by admin - users see it but can't connect</label><button onclick="addServer()">+ Add Server</button></div>
+<h2>Trial Codes - Give someone a test</h2><div id="trials"></div><div class="card"><input id="tcode" placeholder="e.g. ZORA-TRIAL-9999"><input id="tdays" type="number" value="7" placeholder="Days"><button onclick="addTrial()">+ Add Trial Code</button></div>
+<button onclick="saveExport()">💾 SAVE &amp; COPY panel.json - then paste it into GitHub panel.json file</button>
+<button class="ghost" onclick="download()">⬇ Download panel.json file</button>
+<textarea id="out" rows="12" readonly></textarea>
+<p class="small">How to publish: 1) Press SAVE &amp; COPY 2) Go to GitHub > ZoraTunnel > panel.json > Edit (pencil) > Paste > Commit. All Apps get new servers instantly, no new APK.</p>
+</div>
+<script>
+let data={announcement:"Welcome to ZORA TUNNEL - Enjoy!",announcement_date:"Today",servers:[],trial_codes:{},allowed_devices:[]};
+try{let s=localStorage.getItem('zora_panel'); if(s) data=JSON.parse(s);}catch(e){}
+function unlock(){ if(document.getElementById('pin').value==='1234'){ document.getElementById('lock').style.display='none'; document.getElementById('main').style.display='block'; render(); } else alert('Wrong PIN'); }
+function save(){ localStorage.setItem('zora_panel',JSON.stringify(data)); }
+function render(){
+ document.getElementById('ann').value=data.announcement; document.getElementById('anndate').value=data.announcement_date;
+ let h=''; data.servers.forEach((s,i)=>{ h+='<div class="card"><b>'+s.name+'</b> - '+s.type+' '+(s.locked?'🔒 Locked':'')+'<br><span class="small">'+s.note+' | VLESS hidden: '+(s.vless_enc? 'YES - '+s.vless_enc.length+' chars':'NO')+'</span><br><button class="ghost" onclick="delServer('+i+')">Delete this server</button></div>'; });
+ document.getElementById('list').innerHTML=h||'<p class="small">No servers yet - add one below.</p>';
+ let t=''; for(let k in data.trial_codes){ t+='<div class="card">'+k+' - '+data.trial_codes[k]+' days <button class="ghost" onclick="delTrial(\''+k+'\')">Delete</button></div>'; }
+ document.getElementById('trials').innerHTML=t||'<p class="small">No trial codes yet.</p>';
+}
+function b64(s){ return btoa(unescape(encodeURIComponent(s))); }
+function addServer(){ let v=document.getElementById('svless').value.trim(); if(!v.startsWith('vless://')){ alert('VLESS must start with vless://'); return; } data.servers.push({name:document.getElementById('sname').value||'Server',type:document.getElementById('stype').value||'Standard Tunnel',note:document.getElementById('snote').value||'',enabled:true,locked:document.getElementById('slocked').checked,vless_enc:b64(v)}); document.getElementById('svless').value=''; save(); render(); alert('Server added - now press SAVE & COPY'); }
+function delServer(i){ if(confirm('Delete this server?')){ data.servers.splice(i,1); save(); render(); } }
+function addTrial(){ let c=document.getElementById('tcode').value.trim(); let d=parseInt(document.getElementById('tdays').value||7); if(!c){ alert('Enter trial code'); return; } data.trial_codes[c]=d; save(); render(); }
+function delTrial(k){ delete data.trial_codes[k]; save(); render(); }
+function build(){ data.announcement=document.getElementById('ann').value; data.announcement_date=document.getElementById('anndate').value; return JSON.stringify(data,null,2); }
+function saveExport(){ let j=build(); document.getElementById('out').value=j; navigator.clipboard.writeText(j); alert('Copied! Now paste into GitHub panel.json'); }
+function download(){ let j=build(); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([j],{type:'application/json'})); a.download='panel.json'; a.click(); }
+</script></body></html>
