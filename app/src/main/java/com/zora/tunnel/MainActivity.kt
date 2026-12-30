@@ -40,7 +40,7 @@ class MainActivity : Activity() {
     val home = findViewById<LinearLayout>(R.id.pageHome)
     val usage = findViewById<LinearLayout>(R.id.pageUsage)
     val logs = findViewById<LinearLayout>(R.id.pageLogs)
-    val settings = findViewById<LinearLayout>(R.id.pageSettings)
+    val settings = findViewById<android.widget.ScrollView>(R.id.pageSettings)
 
     fun show(page: View) {
       home.visibility = View.GONE
